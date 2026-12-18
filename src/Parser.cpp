@@ -12,7 +12,7 @@ std::string Parser::encode(const SensorData& d)
   char buf[128];
   
   // string, size, format
-  std::snprintf(buf, sizeof(buf),"TEMP:%1.f;HUM:%.1f;DIST:%.0f;IMU:%.2f,%.2f;%2.f\n",d.temperature, d.humidity, d.distance, d.imu.x, d.imu.y, d.imu.z);
+  std::snprintf(buf, sizeof(buf),"TEMP:%.1f;HUM:%.1f;DIST:%.0f;IMU:%.2f,%.2f,%.2f\n",d.temperature, d.humidity, d.distance, d.imu.x, d.imu.y, d.imu.z);
   return buf;
 }
 //decode
